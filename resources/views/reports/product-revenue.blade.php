@@ -22,7 +22,7 @@
                                     <div class="card bg-blue-lt text-center">
                                         <div class="card-body">
                                             <div class="h1 text-blue">{{ number_format($revenues->sum('revenue'), 2) }}</div>
-                                            <div class="text-muted">Total Revenue</div>
+                                            <div class="text-muted">$Total Revenue</div>
                                         </div>
                                     </div>
                                 </div>
