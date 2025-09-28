@@ -26,7 +26,7 @@
                             <div class="row">
                                 <div class="col-lg-6 col-sm-6">
                                     <div class="logo">
-                                        <h1>Name Store</h1>
+                                        <h1>Mahbub Store</h1>
                                     </div>
                                 </div>
                                 <div class="col-lg-6 col-sm-6">
@@ -57,10 +57,10 @@
                                 </div>
                                 <div class="col-sm-6 text-end mb-50">
                                     <h4 class="inv-title-1">Store</h4>
-                                    <p class="inv-from-1">Name Store</p>
-                                    <p class="inv-from-1">(+62) 123 123 123</p>
-                                    <p class="inv-from-1">email@example.com</p>
-                                    <p class="inv-from-2">Cirebon, Jawa Barat, Indonesia</p>
+                                    <p class="inv-from-1">Mahbub Store</p>
+                                    <p class="inv-from-1">01752548992</p>
+                                    <p class="inv-from-1">msufianbd92@gmail.com</p>
+                                    <p class="inv-from-2">Jatrabari Dhaka</p>
                                 </div>
                             </div>
                         </div>
@@ -108,9 +108,9 @@
                         </div>
                         {{-- <div class="invoice-informeshon-footer">
                             <ul>
-                                <li><a href="#">www.website.com</a></li>
-                                <li><a href="mailto:sales@hotelempire.com">info@example.com</a></li>
-                                <li><a href="tel:+088-01737-133959">+62 123 123 123</a></li>
+                                <li><a href="#">www.msufian.xyz</a></li>
+                                <li><a href="mailto:sales@hotelempire.com">msufianbd92@gmail.com</a></li>
+                                <li><a href="tel:+088-01737-133959">01737-133959</a></li>
                             </ul>
                         </div> --}}
                     </div>
@@ -149,8 +149,8 @@
                                 <select class="form-control @error('payment_type') is-invalid @enderror" id="payment_type" name="payment_type">
                                     <option selected="" disabled="">Select a payment:</option>
                                     <option value="HandCash">HandCash</option>
-                                    <option value="Cheque">Cheque</option>
-                                    <option value="Due">Due</option>
+                                    <option value="Cheque">Card</option>
+                                    <option value="Due">Mobile Banking</option>
                                 </select>
                                 @error('payment_type')
                                 <div class="invalid-feedback">

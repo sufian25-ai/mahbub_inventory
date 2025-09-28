@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Order;
 use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Order\OrderStoreRequest;
+use App\Mail\PaymentConfirmationMail;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderDetails;
@@ -13,6 +14,7 @@ use Carbon\Carbon;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
@@ -78,7 +80,7 @@ class OrderController extends Controller
         // TODO refactoring
 
         // Reduce the stock
-        $products = OrderDetails::where('order_id', $order)->get();
+        $products = OrderDetails::where('order_id', $order->id)->get();
 
         foreach ($products as $product) {
             Product::where('id', $product->product_id)
@@ -88,6 +90,14 @@ class OrderController extends Controller
         $order->update([
             'order_status' => OrderStatus::COMPLETE,
         ]);
+
+        // Load order with customer and details
+        $order->load(['customer', 'details.product']);
+
+        $total = $order->details->sum('total');
+
+        // Send payment confirmation email
+        Mail::to($order->customer->email)->send(new PaymentConfirmationMail($order, $order->customer, $total));
 
         return redirect()
             ->route('orders.complete')

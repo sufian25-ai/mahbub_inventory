@@ -1,0 +1,8 @@
+- [x] Remove 'card-sm' class from stat cards to make them larger
+- [x] Add a new section below stat cards for charts
+- [x] Add div elements for revenue, new clients, and active users charts
+- [x] Enhance card styling with hover effects and better spacing
+- [x] Add quick access section with all sidebar menu options
+- [x] Set up email sending for invoice creation
+- [x] Set up email sending for payment confirmation after order completion
+- [ ] Test the updated dashboard view and mail functionality

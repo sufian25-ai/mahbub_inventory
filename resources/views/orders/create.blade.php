@@ -7,8 +7,7 @@
         <x-alert/>
 
         <div class="row row-cards">
-            <form action="{{ route('invoice.create') }}" method="POST">
-                @csrf
+            <form action="{{ route('invoice.create') }}" method="GET">
                 <div class="row">
 
                     <div class="col-lg-12">

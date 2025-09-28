@@ -39,7 +39,8 @@ class OrderStoreRequest extends FormRequest
                 'length' => 10,
                 'prefix' => 'INV-',
             ]),
-            'due' => (Cart::instance('order')->total() - $this->pay),
+            'due' => (float) Cart::instance('order')->total() - (float) $this->pay,
+
         ]);
     }
 }

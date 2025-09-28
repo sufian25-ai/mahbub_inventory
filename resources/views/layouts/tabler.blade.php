@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -28,11 +27,11 @@
 
         <div class="page">
 
-            @include('layouts.body.header')
-
-            @include('layouts.body.navbar')
+            @include('layouts.body.sidebar')
 
             <div class="page-wrapper">
+                @include('layouts.body.header')
+
                 <div>
                     @yield('content')
                 </div>
